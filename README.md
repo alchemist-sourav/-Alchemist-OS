@@ -1,174 +1,124 @@
 # Alchemist OS
 
-Alchemist OS is a futuristic, highly autonomous AI operating system designed to serve as a continuous background companion and digital operator.
+**Alchemist OS is an experimental, local-first AI desktop assistant prototype.** It combines a Python backend, a Next.js control interface, an LLM-based planner, a tool registry, voice and vision modules, desktop/browser automation, and SQLite-backed memory.
 
-## Features
+It is an early-stage engineering project—not a production-ready operating system. Several components exist in the repository but are not yet connected into a reliable end-to-end workflow. Read the current audit before relying on feature claims.
 
-* **Voice Assistant:** Always-on voice interface with advanced text-to-speech synthesis.
-* **Wake Word Detection:** Seamlessly initiate interactions using the "Hey Alchemist" wake word.
-* **Memory System:** Persistent memory architecture tracking short-term context, long-term semantic knowledge, and project states.
-* **Project Management:** Organize, track, and execute multi-step active projects autonomously.
-* **Browser Automation:** Fully autonomous web navigation, information retrieval, and complex form interactions.
-* **Vision Agent:** Periodically captures and processes visual context from your active environment.
-* **Screenshot Analysis:** Structurally analyzes UI elements, applications, and text (OCR) using state-of-the-art vision models.
-* **Operator Mode:** Directly interfaces with your operating system with precise mouse movements and keyboard input.
-* **Autonomous Task Planning:** Dynamically constructs execution plans and delegates sub-tasks to a robust internal tool registry.
-* **Self-Improvement System:** Automatically reflects on task outcomes to iteratively enhance future performance.
+## Current implementation at a glance
 
-## Architecture
+| Area | Current repository state |
+|---|---|
+| Backend | FastAPI application with WebSocket endpoint, planner/executor and modular tools |
+| Frontend | Next.js App Router, React, TypeScript and a Three.js HUD |
+| LLM | Groq provider integration |
+| Voice | Wake-word, speech-recognition and text-to-speech modules |
+| Vision | Screenshot capture and Groq-based screen analysis |
+| Automation | Playwright browser module and Windows-oriented desktop tools |
+| Memory | SQLite tables for conversations, preferences, tasks, semantic memories and agent telemetry |
+| Tests | Unit, performance, stability and stress test folders; CI is currently failing and needs repair |
 
-The Alchemist OS architecture handles complex reasoning through a streamlined flow, translating user intent into concrete actions:
-
-1. **User:** Provides an initial prompt or command (voice or text).
-2. **Wake Word:** Continuously listens locally for the activation phrase.
-3. **Planner:** Deconstructs the user's goal into a logical sequence of actionable steps.
-4. **Executor:** Processes the plan, handling error recovery, retries, and state management.
-5. **Tools:** Interacts directly with the environment (Browser, OS, File System) to fulfill the current step.
-6. **Memory:** Persists outcomes, reflections, and context for future retrieval and continuous learning.
-
-```mermaid
-flowchart TD
-    A([User]) -->|Voice Command| B{Wake Word}
-    B -->|Activates| C[Planner]
-    C -->|Generates Plan| D[Executor]
-    D -->|Calls| E[Tools]
-    E <-->|Reads/Writes| F[(Memory)]
-    D <-->|Updates Context| F
-```
-
-## Technology Stack
-
-**Backend:**
-* Python
-* Groq
-* Playwright
-* PyAutoGUI
-* SQLite
-* ElevenLabs
-
-**Frontend:**
-* Next.js
-* React
-* TypeScript
-* Three.js
-
-## Installation
-
-### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- [Groq API Key](https://console.groq.com/)
-- [ElevenLabs API Key](https://elevenlabs.io/) (for Voice Assistant)
-
-### Step-by-Step Setup
-
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd AlchemistAI
-   ```
-
-2. **Backend Setup:**
-   ```bash
-   # Create and activate virtual environment (Windows)
-   python -m venv venv
-   .\venv\Scripts\activate
-   
-   # Install dependencies
-   pip install -r requirements.txt
-   
-   # Configure environment variables
-   # Copy .env.example to .env and fill in your API keys
-   cp .env.example .env
-   ```
-
-3. **Frontend Setup:**
-   ```bash
-   cd frontend
-   npm install
-   ```
-
-## Usage
-
-1. **Start the backend server:**
-   ```bash
-   # From the root directory with venv activated
-   python backend/main.py
-   ```
-
-2. **Launch the frontend interface:**
-   ```bash
-   # In a new terminal, from the frontend directory
-   cd frontend
-   npm run dev
-   ```
-
-**Example Commands:**
-* *"Hey Alchemist, summarize the latest tech news on Hacker News."*
-* *"Hey Alchemist, what application is currently open on my screen?"*
-* *"Hey Alchemist, create a new React component for a navigation bar and save it in my current project."*
+The existence of a module does **not** mean the corresponding feature has passed end-to-end verification. See [the functionality audit](docs/06_FUNCTIONALITY_GAP_ANALYSIS.md).
 
 ## Documentation
 
-For more detailed information, please refer to our comprehensive documentation:
-- [Architecture & Design](docs/architecture.md)
-- [Detailed Installation Guide](docs/installation.md)
-- [Deployment Guide](docs/deployment.md)
-- [Troubleshooting](docs/troubleshooting.md)
-- [Phase 1 Verification](docs/phase1_verification.md)
+Start with the current technical reconstruction:
 
-## Project Structure
+1. [Repository map](docs/01_REPOSITORY_MAP.md)
+2. [System architecture](docs/02_SYSTEM_ARCHITECTURE.md)
+3. [Codebase walkthrough](docs/03_CODEBASE_WALKTHROUGH.md)
+4. [Voice and AI pipeline](docs/04_VOICE_AND_AI_PIPELINE.md)
+5. [Database audit](docs/05_DATABASE_AUDIT.md)
+6. [Functionality gap analysis](docs/06_FUNCTIONALITY_GAP_ANALYSIS.md)
+7. [Setup guide](docs/07_SETUP_GUIDE.md)
+8. [Restart roadmap](docs/08_ROADMAP.md)
+9. [Developer learning guide](docs/09_LEARNING_GUIDE.md)
+10. [Executive report](docs/10_EXECUTIVE_REPORT.md)
+11. [Developer briefing](docs/11_DEVELOPER_BRIEFING.md)
 
-```text
-AlchemistAI/
-├── backend/                  # Python Agent Core
-│   ├── core/                 # Configuration and system utilities
-│   ├── executor/             # Agent execution engine
-│   ├── memory/               # SQLite database management
-│   ├── planner/              # Autonomous task orchestration
-│   ├── tools/                # Action tool registry (Browser, File, Operator)
-│   ├── vision/               # Screenshot capture and vision analysis
-│   ├── voice/                # Wake word detection and TTS
-│   └── main.py               # Main application entry point
-├── docs/                     # System documentation and reports
-├── frontend/                 # Next.js Holographic Interface
-│   ├── public/               # Static assets and 3D models
-│   └── src/                  # React components and styling
-├── scripts/                  # Utility and startup scripts
-└── tests/                    # Comprehensive testing suite
-    ├── stability/            # Long-running endurance tests
-    ├── stress/               # High-load system testing
-    └── unit/                 # Core component unit tests
+See [docs/README.md](docs/README.md) for the complete documentation catalogue, including retained historical RC1 reports.
+
+## Local development
+
+The repository's documented local setup targets Windows 10/11. Desktop-control and audio dependencies may not work on other operating systems without additional changes.
+
+### Prerequisites
+
+- Python 3.10 or newer (use the version supported by the pinned dependencies on your platform).
+- Node.js **20.9 or newer** for the installed Next.js 16 application.
+- npm.
+- A Groq API key.
+- Microphone/audio hardware for voice features.
+- Windows is the primary target for desktop automation.
+
+### Configure the backend
+
+From the repository root, create a local environment file:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-## Stability Testing
+Edit `.env` and set your own `GROQ_API_KEY` and a strong, random `API_KEY`. Never commit `.env`, development credentials or production credentials.
 
-Alchemist OS is designed for high reliability and 24/7 continuous operation. The system has successfully completed rigorous **1-hour burn-in testing**, proving the endurance and stability of its memory, vision, planner, and browser subsystems without risking systemic failure.
+Create and activate a virtual environment, then install the repository's root dependency set:
 
-To manually verify system health and run the background test script:
-```bash
-python tests/stability/stability_test.py
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
-This automated suite outputs a live `stability_report.md` tracking heap allocations, CPU overhead, and crash counts.
 
-For details on our Release Candidate 1 validation, see the [RC1 Report](ALCHEMIST_RC1_REPORT.md) and [RC1 Checklist](RC1_CHECKLIST.md).
+The smaller `backend/requirements.txt` is not currently a complete dependency set for the backend or test suite. Do not use it as the sole local installation file.
 
-## Roadmap
+### Start the backend
 
-* **RC1 (Release Candidate 1):** 
-  * [x] Core system stability.
-  * [x] Integration of basic voice and vision capabilities.
-  * [x] Foundational operator tools.
-* **v1.0:** 
-  * Full continuous background companion mode.
-  * Enhanced multi-step reasoning capabilities.
-  * Robust memory system and self-reflection workflows.
-* **Future Features:**
-  * Multi-agent collaboration frameworks.
-  * Advanced local LLM support for complete offline privacy.
-  * Deep semantic analysis for nuanced long-term context retention.
-  * Cross-device synchronization and control.
+From the repository root:
+
+```powershell
+python -m backend.main
+```
+
+The API is expected to listen on `http://127.0.0.1:8000`; verify the startup output rather than assuming startup succeeded.
+
+### Start the frontend
+
+In a second terminal:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The frontend currently expects the backend WebSocket at `ws://localhost:8000/ws`.
+
+### Tests and current CI status
+
+From the repository root:
+
+```powershell
+pytest tests/
+```
+
+The GitHub Actions main-branch workflow is currently failing during pytest collection because it installs only the incomplete `backend/requirements.txt`. The CI log reports missing modules including `dotenv`, `pyautogui`, `pyperclip`, `groq` and `speech_recognition`. Lint checks also report pre-existing formatting debt. A CI repair is required before treating the suite as green.
+
+## Safety and privacy
+
+Alchemist OS includes tools that can interact with the local desktop, files, browser and clipboard. Run it only on a development machine with test data until permissions, confirmation gates and tool restrictions have been fully reviewed.
+
+- Keep API keys in an untracked local `.env` file or a secret manager.
+- Rotate any credential that was ever committed to this public repository.
+- Review destructive file and desktop actions before enabling them.
+- Do not point automation at accounts or data you cannot afford to modify.
+- Back up the SQLite database before testing migrations or cleanup.
+
+## Project status
+
+The project is in the **technical recovery and stabilization stage**. The immediate priorities are secret hygiene, dependency/CI repair, reproducible local startup, and wiring one safe end-to-end interaction before expanding features.
+
+Historical RC1 reports are retained under `docs/reports/` as project history. They are not proof that the current `main` branch passes those historical tests.
 
 ## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+See [LICENSE](LICENSE).
