@@ -8,7 +8,7 @@ This document provides instructions for setting up, running, and configuring the
 |---|---|---|
 | **Operating System** | Windows 10/11 (primary); Linux/macOS may work with limitations | `os.startfile` in `backend/tools/system.py` is Windows-only; PyAutoGUI/PyGetWindow used for computer control |
 | **Python** | 3.10+ | Backend FastAPI runs on Python 3.10+ |
-| **Node.js** | 18+ (Node 16.2.7 specified in package.json) | Frontend Next.js 16 development server |
+| **Node.js** | 20.9+ | Required by the installed Next.js 16 application. |
 | **Groq API key** | Required | `GROQ_API_KEY` must be valid; available at <https://groq.com/> |
 | **Microphone** | Required | For wake word detection and STT input |
 | **Display** | Minimum 1280x720 | For HUD UI rendering; Three.js WebGL required for 3D orb |
@@ -29,15 +29,22 @@ copy .env.example .env
 | `ELEVENLABS_API_KEY` | Optional; required if `TTS_PROVIDER=elevenlabs` | `...` |
 | `LOG_LEVEL` | Logging verbosity | `INFO`, `DEBUG`, `WARNING` |
 | `FRONTEND_URL` | Frontend development URL | `http://localhost:3000` |
+| `API_KEY` | Set a strong random value | Application API authentication secret; never use the code default in a shared/deployed environment. |
 
 **.env optional variables:**
 
 | Variable | Default | Description |
 |---|---|---|
-| `DATABASE_PATH` | `./data/alchemist.db` | Path to SQLite database file |
-| `WAKE_WORD_PHRASE` | `Alchemist OS` | Phrase the wake word system listens for |
-| `TTS_PROVIDER` | `pyttsx3` | TTS engine: `pyttsx3`, `edge-tts`, or `elevenlabs` |
-| `STT_PROVIDER` | `pyttsx3` | STT engine: `pyttsx3`, `edge-tts`, or `elevenlabs` |
+| `DATABASE_PATH` | `./data/memory.db` | Path to SQLite database file from `backend/core/config.py`. |
+| `WAKE_WORD_TIMEOUT` | `15.0` | Wake-word listening timeout from `backend/core/config.py`. |
+| `TTS_PROVIDER` | `pyttsx3` | TTS engine: `pyttsx3`, `edge_tts`, or `elevenlabs` |
+| `STT_PROVIDER` | `google` | STT engine: `google` or `whisper` |
+
+**Dependency note:** `backend/requirements.txt` currently contains only three packages and is not enough for the full backend or test suite. The root `requirements.txt` is the project's broader dependency list; validate platform-specific packages on the target OS.
+
+**Node.js note:** Next.js 16 requires Node.js 20.9 or later.
+
+**Security note:** The repository's tracked `development.env` and `production.env` have been removed in the repository-cleanup branch, and local env files are ignored. Removing them from the latest tree does not erase previous Git history. Rotate any credentials that were real.
 
 **Note on `GROQ_API_KEY`**: The `core/config.py` `Settings` class validates that `GROQ_API_KEY` is not empty at module import time. If the key is missing or empty, the entire `core.providers` module will fail to import, breaking the planner, vision, and any code that depends on `ProviderManager`. Ensure the key is valid before running the system.
 
