@@ -17,6 +17,8 @@ This document is a quick-reference guide for developers working on Alchemist OS.
 
 ### 11.2 Key Commands Reference
 
+**Environment safety:** Create `.env` from `.env.example`; never commit real credentials. The tracked `development.env` and `production.env` files are removed in the repository-cleanup branch, but any real credentials must still be rotated because old commits remain in Git history. Local env files are now ignored by `.gitignore`.
+
 | Action | Command | Directory |
 |---|---|---|
 | Install all deps (backend + frontend) | `pip install -r requirements.txt` then `cd frontend && npm install` | Project root, then frontend |
@@ -27,7 +29,7 @@ This document is a quick-reference guide for developers working on Alchemist OS.
 | Build PyInstaller .exe | `py -m PyInstaller Alchemist.spec` | Project root |
 | Lint Python code | `ruff check backend/` (if ruff installed) | Project root |
 | View database with GUI | Install "DB Browser for SQLite", open `data/alchemist.db` | Project root |
-| Clean screenshots directory | `rm -rf data/screenshots/*` (or `Clear-Item -Path "data/screenshots/*"` in PowerShell) | Project root |
+| Handle generated screenshots | Review and back up first; do not recursively delete as a routine setup step | Project root |
 
 ---
 
