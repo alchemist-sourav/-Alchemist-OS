@@ -36,7 +36,7 @@ Twelve test modules failed during collection; the tests did not run. The Docker 
 
 The main workflow also executes `docker-compose build` from the repository root, but the compose file is stored at `infrastructure/deployment/docker-compose.yml`. That compose file references Dockerfiles and mounts whose paths need to be reconciled with the actual `infrastructure/docker/` and `infrastructure/monitoring/` locations. Treat the Docker stage as unverified and likely misconfigured until a corrected build command and context are tested.
 
-The PR workflow's Black check reports 32 backend files would be reformatted. This was determined to be pre-existing formatting debt: the documentation PR changed no Python files. isort and flake8 also require separate baseline/cleanup work.
+The original documentation PR's Black check reported 32 backend files would be reformatted. In this cleanup branch, the repaired browser smoke-test file is formatted, while the latest PR check reports 31 other backend files would still be reformatted (2 files unchanged). This remains pre-existing formatting debt outside the scope of this cleanup. isort and flake8 also require separate baseline/cleanup work.
 
 ## Files deliberately retained
 
